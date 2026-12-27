@@ -80,6 +80,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,#fbf8fc 88%
 .row{display:flex;gap:6px;max-width:100%;animation:pop .28s ease-out both}
 .row.out{justify-content:flex-start}
 .row.in{justify-content:flex-end}
+.row .bwrap{max-width:82%;min-width:0}
 .row .tav{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #eadfee;display:grid;place-items:center;flex:none;align-self:flex-end;margin-bottom:2px}
 .row .tav img{width:14px}
 .bub{max-width:82%;padding:7px 10px 6px;border-radius:14px;font-size:13.4px;line-height:1.62;position:relative;box-shadow:0 1px 1px rgba(11,20,26,.08);white-space:pre-line}
@@ -97,9 +98,10 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,#fbf8fc 88%
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 
 /* file bubble */
-.file{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e8dfeb;border-radius:12px;padding:8px 10px;max-width:82%;box-shadow:0 1px 1px rgba(11,20,26,.08);animation:pop .28s ease-out both}
+.file{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e8dfeb;border-radius:12px;padding:8px 10px;max-width:100%;min-width:0;box-shadow:0 1px 1px rgba(11,20,26,.08);animation:pop .28s ease-out both}
 .file .fi{width:34px;height:38px;border-radius:7px;background:#ffe8e1;color:#c62828;display:grid;place-items:center;flex:none;font-size:9px;font-weight:700}
-.file .fn{font-size:12.5px;font-weight:600;line-height:1.4;word-break:break-word}
+.file .fn{font-size:12.5px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.file .meta{min-width:0}
 .file .fs{font-size:10px;color:var(--wa-mut);margin-top:1px}
 
 /* action chips inside chat */
@@ -405,15 +407,20 @@ window.ZAHAL_SECTORS = [
   }
 
   function addFile(name, size){
+    var row = el('div','row in');
+    var tav = el('span','tav'); tav.appendChild(logoImg());
+    var wrap = el('div','bwrap');
     var box = el('div','file');
     var fi = el('div','fi','PDF');
-    var meta = el('div');
+    var meta = el('div','meta');
     meta.appendChild(el('div','fn', name));
     meta.appendChild(el('div','fs', size + ' · PDF'));
     box.appendChild(fi); box.appendChild(meta);
-    chat.appendChild(box); scrollDown();
+    wrap.appendChild(box);
+    row.appendChild(tav); row.appendChild(wrap);
+    chat.appendChild(row); scrollDown();
     clock += 8;
-    return box;
+    return row;
   }
 
   function addSys(text){
